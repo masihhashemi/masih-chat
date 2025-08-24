@@ -60,8 +60,8 @@ export async function POST(req: Request) {
         "Access-Control-Allow-Origin": "*"
       }
     });
-  } catch (e: any) {
-    return new Response(JSON.stringify({ error: e?.message ?? "Bad request" }), {
+  } catch (e: unknown) {
+    return new Response(JSON.stringify({ error: (e as Error).message ?? "Bad request" }), {
       status: 400,
       headers: {
         "Content-Type": "application/json",
